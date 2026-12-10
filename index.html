@@ -171,6 +171,11 @@
   .about-photo { margin-top: 2.5rem; border: 0.5px solid var(--line); overflow: hidden; max-width: 380px; }
   .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; filter: grayscale(20%) contrast(1.05) brightness(0.92); transition: filter 0.6s ease, transform 0.7s ease; }
   .about-photo:hover img { filter: grayscale(0%) contrast(1.08) brightness(1); transform: scale(1.02); }
+  .about-tags { margin-top: 2.5rem; }
+  .about-tags-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+  .tag-row span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); border: 0.5px solid var(--line); padding: 0.4rem 0.8rem; transition: border-color 0.3s; }
+  .tag-row span:hover { border-color: var(--warm); }
   .about-body { font-size: 15px; color: rgba(245,240,232,0.7); line-height: 1.85; }
   .about-body p + p { margin-top: 1rem; }
   .gear-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
@@ -735,6 +740,12 @@
     .nav-links.open a { font-size: 12px; }
     .lang-switch { margin-left: 0.75rem; }
   }
+  .about-tags { margin-top: 2.5rem; border-bottom: 0.5px solid var(--line); }
+  .about-row { display: grid; grid-template-columns: 170px 1fr; gap: 1.25rem; align-items: start; padding: 1.1rem 0; border-top: 0.5px solid var(--line); }
+  .about-row .about-tags-label { margin: 0; padding-top: 0.45rem; }
+  .about-row .tag-row { margin: 0; gap: 0.4rem; }
+  .about-row .tag-row span { padding: 0.35rem 0.7rem; }
+  @media (max-width: 768px) { .about-row { grid-template-columns: 1fr; gap: 0.6rem; } }
 </style>
 </head>
 <body>
@@ -801,6 +812,11 @@
       </div>
       <div class="gear-list fade-up">
         <div class="gear-item"><span class="gear-dot"></span>MOTU 828 mk3 Hybrid — Conversión AD/DA profesional</div>
+      <div class="about-tags fade-up">
+        <div class="about-row"><p class="about-tags-label">Géneros</p><div class="tag-row"><span>Hip Hop</span><span>Rap</span><span>Trap</span><span>Urbano</span><span>Electrónica</span><span>Pop-rock</span><span>Rock</span></div></div>
+        <div class="about-row"><p class="about-tags-label">Proyectos</p><div class="tag-row"><span>Mezcla</span><span>Mastering</span><span>Stem Mastering</span><span>Bandas sonoras</span><span>Anuncios</span></div></div>
+        <div class="about-row"><p class="about-tags-label">Formatos de entrega</p><div class="tag-row"><span>Streaming</span><span>Vinilo</span><span>CD</span><span>DDP</span></div></div>
+      </div>
         <div class="gear-item"><span class="gear-dot"></span>Klark Teknik 2A — Compresor analógico opto</div>
         <div class="gear-item"><span class="gear-dot"></span>Klark Teknik Pultec EQ1A — Ecualización pasiva analógica</div>
       </div>
@@ -1368,6 +1384,15 @@
 <script>
 (function () {
   const EN = {
+    "Géneros": "Genres",
+    "Proyectos": "Projects",
+    "Formatos de entrega": "Delivery formats",
+    "Hip Hop": "Hip Hop",
+    "Trap": "Trap",
+    "Pop-rock": "Pop-rock",
+    "Bandas sonoras": "Soundtracks",
+    "Anuncios": "Ads",
+
     "Urbano": "Urban",
     "Cantautor": "Singer-songwriter",
     "Rock": "Rock",
