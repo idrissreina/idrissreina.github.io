@@ -750,6 +750,20 @@
   .about-side { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
   .about-side .about-body { margin-top: 0; }
   @media (max-width: 768px) { .about-side { display: block; } }
+
+  /* ── Antes / Después mini-reproductor ── */
+  .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--line); }
+  .ba-card { background: var(--ink); padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+  .ba-service { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+  .ba-title { font-family: var(--serif); font-size: 1.35rem; color: var(--cream); }
+  .ba-artist { font-size: 0.85rem; color: var(--muted); }
+  .ba-toggle { display: flex; border: 0.5px solid var(--line); }
+  .ba-toggle button { flex: 1; background: none; border: none; padding: 0.6rem 0; color: var(--muted); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+  .ba-toggle button + button { border-left: 0.5px solid var(--line); }
+  .ba-toggle button.active { background: var(--accent); color: var(--ink); }
+  .ba-card audio { width: 100%; height: 40px; }
+  .ba-note { font-size: 0.78rem; color: var(--muted); margin-top: auto; }
+  @media (max-width: 900px) { .ba-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -872,6 +886,46 @@
       <p class="service-formats">por canción · 3+ stems · Vinilo / Streaming</p>
     </div>
 
+  </div>
+</section>
+
+<section id="antes-despues">
+  <p class="section-label">— Antes y después</p>
+  <p class="service-desc" style="max-width:640px;margin-bottom:2rem;">Escucha la misma canción antes y después de pasar por mi proceso de mezcla y mastering. Cambia entre ambas versiones con los botones; la reproducción continúa en el mismo punto.</p>
+  <div class="ba-grid fade-up">
+    <div class="ba-card">
+      <p class="ba-service">Mezcla y mastering</p>
+      <h3 class="ba-title">Heal</h3>
+      <p class="ba-artist">ADMZ</p>
+      <div class="ba-toggle" data-ba>
+        <button type="button" class="active" data-src="assets/audio/heal-antes.mp3">Antes</button>
+        <button type="button" data-src="assets/audio/heal-despues.mp3">Después</button>
+      </div>
+      <audio controls preload="none" src="assets/audio/heal-antes.mp3"></audio>
+      <p class="ba-note">Versión sin procesar frente a versión final.</p>
+    </div>
+    <div class="ba-card">
+      <p class="ba-service">Mezcla y mastering</p>
+      <h3 class="ba-title">Rosendo</h3>
+      <p class="ba-artist">Enjoy Canoa</p>
+      <div class="ba-toggle" data-ba>
+        <button type="button" class="active" data-src="assets/audio/rosendo-antes.mp3">Antes</button>
+        <button type="button" data-src="assets/audio/rosendo-despues.mp3">Después</button>
+      </div>
+      <audio controls preload="none" src="assets/audio/rosendo-antes.mp3"></audio>
+      <p class="ba-note">Demo original frente a versión final.</p>
+    </div>
+    <div class="ba-card">
+      <p class="ba-service">Mastering</p>
+      <h3 class="ba-title">Garbeo Spot</h3>
+      <p class="ba-artist">Berna Rocksio</p>
+      <div class="ba-toggle" data-ba>
+        <button type="button" class="active" data-src="assets/audio/garbeo-antes.mp3">Antes</button>
+        <button type="button" data-src="assets/audio/garbeo-despues.mp3">Después</button>
+      </div>
+      <audio controls preload="none" src="assets/audio/garbeo-antes.mp3"></audio>
+      <p class="ba-note">Demo frente a master final.</p>
+    </div>
   </div>
 </section>
 
@@ -1537,6 +1591,28 @@
     toggle.setAttribute('aria-expanded', 'false');
   }));
 })();
+</script>
+
+<script>
+document.querySelectorAll('[data-ba]').forEach(function(tog){
+  var card = tog.parentElement;
+  var audio = card.querySelector('audio');
+  tog.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wasPlaying = !audio.paused;
+      var t = audio.currentTime;
+      tog.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      audio.src = btn.getAttribute('data-src');
+      audio.addEventListener('loadedmetadata', function onMeta(){
+        audio.removeEventListener('loadedmetadata', onMeta);
+        audio.currentTime = Math.min(t, audio.duration || t);
+        if (wasPlaying) audio.play();
+      });
+      audio.load();
+    });
+  });
+});
 </script>
 </body>
 </html>
